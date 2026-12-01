@@ -1,33 +1,83 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0b1220"><title>FinGuard AI — Fraud Intelligence</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#141415">
+  <title>FinGuard AI — Fraud Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
 <div class="shell">
   <aside class="sidebar">
-    <a class="brand" href="/"><span class="brand-mark">F</span><span>FinGuard<span class="muted">.AI</span></span></a>
-    <div class="side-label">WORKSPACE</div>
-    <a class="nav active" href="#overview"><span>◫</span> Overview</a>
-    <a class="nav" href="#analyze"><span>⌁</span> Analyze transaction</a>
-    <a class="nav" href="#activity"><span>▤</span> Transaction history</a>
-    <div class="side-bottom"><span class="pulse"></span><span id="api-status">Connecting to API</span><small>DEMO ENVIRONMENT</small></div>
+    <a class="brand" href="/" aria-label="FinGuard AI home">
+      <span class="brand-mark" aria-hidden="true">F</span>
+      <span>FinGuard<span class="brand-suffix">.AI</span></span>
+    </a>
+    <div class="side-label">Workspace</div>
+    <nav class="nav-list" aria-label="Dashboard sections">
+      <a class="nav active" href="#overview" aria-label="Overview" title="Overview">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></svg>
+        <span class="nav-label">Overview</span>
+      </a>
+      <a class="nav" href="#analyze" aria-label="Analyze transaction" title="Analyze transaction">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18.5h16M6.5 15l4-4 3 2 5-6"/></svg>
+        <span class="nav-label">Analyze transaction</span>
+      </a>
+      <a class="nav" href="#activity" aria-label="Transaction history" title="Transaction history">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v15H4zM4 10h16M9 5.5v15M15 5.5v15"/></svg>
+        <span class="nav-label">Transaction history</span>
+      </a>
+    </nav>
+    <div class="side-bottom">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span id="api-status">Connecting to API</span>
+      <small>Demo environment</small>
+    </div>
   </aside>
   <main class="main">
-    <header class="topbar"><div><div class="eyebrow">FRAUD INTELLIGENCE PLATFORM</div><h1>Overview</h1></div><div class="top-right"><span class="env-tag">SYNTHETIC DATA</span><div class="avatar">FA</div></div></header>
-    <section class="notice"><span class="notice-icon">i</span><p><strong>Research & portfolio demo.</strong> Scores are produced by a model trained on synthetic transactions. They are not calibrated probabilities and must not be used for real financial decisions.</p></section>
-    <section class="metrics" id="overview">
-      <article class="metric"><div class="metric-label">TRANSACTIONS ANALYZED</div><div class="metric-value" id="total-count">—</div><div class="metric-foot">Stored in local workspace</div></article>
-      <article class="metric"><div class="metric-label">FLAGGED FOR REVIEW</div><div class="metric-value amber" id="flagged-count">—</div><div class="metric-foot">Model threshold exceeded</div></article>
-      <article class="metric"><div class="metric-label">MODEL STATUS</div><div class="metric-value status-value" id="model-status">—</div><div class="metric-foot" id="model-foot">Checking artifacts</div></article>
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">Transaction intelligence</div>
+        <h1>Overview</h1>
+      </div>
+      <div class="top-right"><span class="env-tag">Synthetic data</span></div>
+    </header>
+    <section class="notice" aria-label="Demo notice">
+      <svg class="notice-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6.2h.01"/></svg>
+      <p><strong>Research demo.</strong> Scores use synthetic transactions. They are not calibrated probabilities and are not for real financial decisions.</p>
+    </section>
+    <section class="metrics" id="overview" aria-label="Assessment summary">
+      <article class="metric">
+        <div class="metric-label">Transactions analyzed</div>
+        <div class="metric-value" id="total-count">—</div>
+        <div class="metric-foot">Saved assessments</div>
+      </article>
+      <article class="metric">
+        <div class="metric-label">Flagged for review</div>
+        <div class="metric-value warning-value" id="flagged-count">—</div>
+        <div class="metric-foot">Above the model threshold</div>
+      </article>
+      <article class="metric">
+        <div class="metric-label">Model status</div>
+        <div class="metric-value status-value" id="model-status">—</div>
+        <div class="metric-foot" id="model-foot">Checking model artifacts</div>
+      </article>
     </section>
     <section class="panel analyze-panel" id="analyze">
-      <div class="panel-head"><div><div class="eyebrow">RISK ASSESSMENT</div><h2>Analyze a transaction</h2><p>Enter transaction metadata and the model's numeric feature values.</p></div><span class="step-tag">01 / SCORE</span></div>
+      <div class="panel-head">
+        <div>
+          <div class="eyebrow">Transaction scoring</div>
+          <h2>Analyze a transaction</h2>
+          <p>Review transaction details and model features before scoring.</p>
+        </div>
+        <span class="section-tag">Scoring</span>
+      </div>
       <form id="score-form">
+        <div class="form-section-head"><h3>Transaction details</h3></div>
         <div class="form-grid meta-grid">
           <label>Transaction reference<input name="external_id" placeholder="TXN-2026-001"></label>
           <label>Amount<input name="amount" type="number" min="0.01" step="0.01" value="2500" required></label>
@@ -36,27 +86,62 @@
           <label>Sender account<input name="sender_account" placeholder="ACC-1001" required></label>
           <label>Receiver account<input name="receiver_account" placeholder="ACC-2042" required></label>
         </div>
-        <div class="feature-head"><div><h3>Model feature vector</h3><p id="feature-help">Loading the exact feature schema from the trained model…</p></div><div><button type="button" class="secondary-btn" id="demo-btn">Load random demo case</button> <button type="button" class="text-button" id="zero-btn">Reset values</button></div></div>
+        <div class="feature-head">
+          <div>
+            <h3>Model features</h3>
+            <p id="feature-help">Loading the trained model's feature schema…</p>
+          </div>
+          <div class="feature-actions">
+            <button type="button" class="secondary-btn" id="demo-btn">Use a synthetic sample</button>
+            <button type="button" class="text-button" id="zero-btn">Reset values</button>
+          </div>
+        </div>
         <div id="feature-fields" class="feature-grid"><div class="skeleton">Loading feature schema…</div></div>
-        <div class="form-actions"><span id="form-message" class="form-message">All model features must match the trained model schema.</span><button class="primary-btn" id="score-btn" type="submit">Run fraud assessment <span>→</span></button></div>
+        <div class="form-actions">
+          <span id="form-message" class="form-message">All model fields are required. A synthetic sample fills them for you.</span>
+          <button class="primary-btn" id="score-btn" type="submit">Run fraud assessment</button>
+        </div>
       </form>
       <div id="result" class="result hidden" aria-live="polite"></div>
     </section>
     <section class="panel" id="activity">
-      <div class="panel-head table-head"><div><div class="eyebrow">AUDIT TRAIL</div><h2>Recent transactions</h2><p>Every submitted assessment is saved to the local database.</p></div><button class="secondary-btn" id="refresh-btn">↻ Refresh</button></div>
-      <div class="table-wrap"><table><thead><tr><th>REFERENCE</th><th>AMOUNT</th><th>RISK SCORE</th><th>RISK LEVEL</th><th>DECISION</th><th>TIME</th></tr></thead><tbody id="transactions-body"><tr><td colspan="6" class="empty">No assessments yet. Score your first transaction above.</td></tr></tbody></table></div>
+      <div class="panel-head table-head">
+        <div>
+          <div class="eyebrow">Assessment history</div>
+          <h2>Recent transactions</h2>
+          <p>Submitted assessments are saved for later review.</p>
+        </div>
+        <button class="secondary-btn" id="refresh-btn" type="button">Refresh</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Reference</th><th>Amount</th><th>Risk score</th><th>Risk level</th><th>Review status</th><th>Time</th></tr></thead>
+          <tbody id="transactions-body"><tr><td colspan="6" class="empty">No assessments yet. Score your first transaction above.</td></tr></tbody>
+        </table>
+      </div>
     </section>
     <section class="panel" id="investigation">
-      <div class="panel-head"><div><div class="eyebrow">LANGCHAIN · RETRIEVAL-AUGMENTED INVESTIGATION</div><h2>AI investigation assistant</h2><p>Ask about fraud patterns or a saved assessment. Include its numeric database ID to inspect a specific transaction.</p></div><span class="step-tag">02 / INVESTIGATE</span></div>
+      <div class="panel-head">
+        <div>
+          <div class="eyebrow">Case investigation</div>
+          <h2>Investigation assistant</h2>
+          <p>Ask about fraud patterns or a saved assessment. Include its assessment ID to inspect a specific record.</p>
+        </div>
+        <span class="section-tag">Investigation</span>
+      </div>
       <form id="investigation-form">
-        <label for="investigation-message">Investigation question</label>
-        <textarea id="investigation-message" rows="3" maxlength="4000" required placeholder="Example: Explain the indicators I should review for a rapid sequence of transfers."></textarea>
-        <div class="form-actions"><span id="investigation-status" class="form-message">Answers are grounded in retrieved guidance and available transaction records.</span><button class="primary-btn" id="investigation-submit" type="submit">Ask investigation agent →</button></div>
+        <label class="field-label" for="investigation-message">Investigation question</label>
+        <textarea id="investigation-message" rows="3" maxlength="4000" required placeholder="What should I review in a rapid sequence of transfers?"></textarea>
+        <div class="form-actions">
+          <span id="investigation-status" class="form-message">Answers use retrieved guidance and available transaction records.</span>
+          <button class="primary-btn" id="investigation-submit" type="submit">Ask assistant</button>
+        </div>
       </form>
       <div id="investigation-answer" class="result hidden" aria-live="polite"></div>
     </section>
-    <footer>FINGUARD AI <span>•</span> Synthetic fraud analytics demo <span>•</span> Human review required</footer>
+    <footer>FinGuard AI <span>·</span> Synthetic fraud analytics demo <span>·</span> Human review required</footer>
   </main>
 </div>
 <script src="/app.js"></script>
-</body></html>
+</body>
+</html>
