@@ -338,7 +338,7 @@ input:focus, select:focus, textarea:focus {
   line-height: 1;
 }
 .result-score small { color: var(--secondary); font-size: 22px; }
-.result p { margin: 18px 0 8px; color: var(--text); font-size: 14px; }
+.result p { margin: 16px 0 8px; color: var(--text); font-size: 14px; }
 .result-meta { color: var(--secondary); font-size: 13px; }
 .badge {
   display: inline-flex;
