@@ -29,3 +29,6 @@ models/*.joblib
 # OS
 .DS_Store
 Thumbs.db
+
+# Rederive session notes
+.rederive/
